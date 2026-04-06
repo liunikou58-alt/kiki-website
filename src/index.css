@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --color-gold-500: #e8b923;
+  --color-obsidian-900: #0a0a0c;
+  --color-obsidian-800: #121216;
+  --color-obsidian-700: #1a1a20;
+  --color-cyber-blue: #00f0ff;
+  --color-cyber-purple: #8a2be2;
+  --color-neon-green: #39ff14;
+}
+
+@layer base {
+  body {
+    background-color: theme('color.obsidian-900');
+    color: white;
+    font-family: 'Inter', system-ui, sans-serif;
+    /* We apply the beautiful AI-generated background to the body */
+    background-image: url('/bg.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-blend-mode: overlay;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    background: rgba(18, 18, 22, 0.4);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  }
+
+  .neon-border {
+    border: 1px solid theme('color.cyber-blue');
+    box-shadow: inset 0 0 10px rgba(0, 240, 255, 0.2), 0 0 10px rgba(0, 240, 255, 0.2);
+  }
+
+  .text-glow {
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+  }
+  
+  .bg-gradient-cyber {
+    background: linear-gradient(135deg, rgba(0, 240, 255, 0.2) 0%, rgba(138, 43, 226, 0.2) 100%);
+  }
+  
+  /* Micro animations */
+  .hover-glow:hover {
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+    border-color: rgba(0, 240, 255, 0.6);
+    transform: translateY(-2px);
+    transition: all 0.3s ease;
+  }
+}
